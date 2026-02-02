@@ -1,0 +1,445 @@
+/* ---------------- Body Background ---------------- */
+
+body {
+  margin: 0;
+  background: #000000;;
+  position: relative;
+  color: #000000;
+  font-family: 'Tahoma', 'MS Sans Serif', sans-serif;
+}
+
+/* ---------------- Top Bar ---------------- */
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+
+.top-bar ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.top-bar a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ---------------- Font ---------------- */
+
+
+
+/* ---------------- Center Container ---------------- */
+
+.container {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  position: relative;
+  padding: 40px 20px;
+}
+
+/* ---------------- Windows XP Window ---------------- */
+
+.xp-window {
+  width: 100%;
+  max-width: 500px;
+  background: #ece9d8;
+  border: 3px solid;
+  border-color: #0054e3 #0054e3 #003c9c #003c9c;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.xp-titlebar {
+  background: linear-gradient(180deg, #0997ff 0%, #0053ee 50%, #0050ee 51%, #0046dc 100%);
+  padding: 4px 6px 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 6px 6px 0 0;
+}
+
+.xp-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+  font-family: 'Tahoma', sans-serif;
+}
+
+.xp-buttons {
+  display: flex;
+  gap: 2px;
+}
+
+.xp-btn {
+  width: 21px;
+  height: 21px;
+  border: none;
+  font-family: 'Marlett', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  transition: all 0.1s;
+}
+
+.xp-btn.minimize {
+  background: linear-gradient(180deg, #3c8cfc 0%, #1464f4 100%);
+  color: #000080;
+}
+
+.xp-btn.maximize {
+  background: linear-gradient(180deg, #3c8cfc 0%, #1464f4 100%);
+  color: #000080;
+}
+
+.xp-btn.close {
+  background: linear-gradient(180deg, #fd9a9a 0%, #f96666 100%);
+  color: #ffffff;
+}
+
+.xp-btn:hover {
+  filter: brightness(1.1);
+}
+
+.xp-btn:active {
+  filter: brightness(0.9);
+}
+
+/* ---------------- XP Content ---------------- */
+
+.xp-content {
+  padding: 40px 30px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: #ece9d8;
+}
+
+.xp-icon {
+  font-size: 48px;
+  flex-shrink: 0;
+}
+
+.xp-message {
+  flex: 1;
+}
+
+.xp-text-main {
+  font-size: 16px;
+  font-weight: normal;
+  color: #000000;
+  margin: 0 0 12px 0;
+  font-family: 'Tahoma', sans-serif;
+}
+
+.xp-text-sub {
+  font-size: 13px;
+  color: #333333;
+  margin: 0;
+  font-family: 'Tahoma', sans-serif;
+  line-height: 1.5;
+}
+
+/* ---------------- XP Button Area ---------------- */
+
+.xp-button-area {
+  background: #ece9d8;
+  padding: 15px 30px 20px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #d4d0c8;
+}
+
+.xp-ok-button {
+  min-width: 75px;
+  height: 23px;
+  background: linear-gradient(180deg, #ffffff 0%, #ece9d8 100%);
+  border: 1px solid;
+  border-color: #003c74 #ffffff #ffffff #003c74;
+  box-shadow: 
+    inset -1px -1px 0 #dfdfdf,
+    inset 1px 1px 0 #000000;
+  font-family: 'Tahoma', sans-serif;
+  font-size: 11px;
+  font-weight: normal;
+  color: #000000;
+  cursor: pointer;
+  padding: 0 12px;
+  outline: 1px dotted transparent;
+  outline-offset: -4px;
+}
+
+.xp-ok-button:hover {
+  background: linear-gradient(180deg, #fef9f4 0%, #f3ede1 100%);
+}
+
+.xp-ok-button:active {
+  background: linear-gradient(180deg, #e5dfd3 0%, #ece9d8 100%);
+  border-color: #ffffff #003c74 #003c74 #ffffff;
+  box-shadow: 
+    inset 1px 1px 0 #000000,
+    inset -1px -1px 0 #dfdfdf;
+}
+
+.xp-ok-button:focus {
+  outline: 1px dotted #000000;
+}
+
+/* ---------------- Welcome Screen (After Clicking OK) ---------------- */
+
+.welcome-screen {
+  text-align: center;
+  animation: fadeIn 0.8s ease-out;
+  position: relative;
+}
+
+.neon {
+  font-family: 'DS-DIGIB', monospace;
+  font-size: 200px;
+  letter-spacing: 20px;
+  color: #46C6FF;
+  text-shadow:
+    0 0 5px #46C6FF,
+    0 0 10px #46C6FF,
+    0 0 20px #46C6FF,
+    0 0 40px rgba(70,198,255,0.6);
+  margin-bottom: 30px;
+}
+
+.sub {
+  font-size: 16px;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.xp-success {
+  font-size: 20px;
+  color: #ffffff;
+  font-family: 'Tahoma', sans-serif;
+  margin-top: 20px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------------- Scroll Indicator ---------------- */
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: bounce 2s infinite;
+}
+
+.scroll-text {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.scroll-arrow {
+  font-size: 24px;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------------- Animations ---------------- */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 768px) {
+  .xp-window {
+    max-width: 90%;
+  }
+  
+  .xp-content {
+    padding: 30px 20px;
+  }
+  
+  .xp-icon {
+    font-size: 36px;
+  }
+  
+  .xp-text-main {
+    font-size: 14px;
+  }
+  
+  .xp-text-sub {
+    font-size: 12px;
+  }
+  
+  .neon {
+    font-size: 120px;
+  }
+  
+  .sub {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .xp-text-main {
+    font-size: 13px;
+  }
+  
+  .neon {
+    font-size: 80px;
+  }
+  
+  .sub {
+    font-size: 18px;
+  }
+}
+
+.apply-button{
+  display: inline-block;
+  margin-top: 80px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  padding: 14px 50px;
+  background: transparent;
+  border: 0.5px solid #ffffff;
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+  letter-spacing: 2px;
+  text-decoration: none;
+}
+
+/* ---------------- Video Background ---------------- */
+
+.video-bg-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh; /* 첫 번째 온보딩 한 칸을 꽉 채움 */
+  z-index: -2;
+  overflow: hidden;
+}
+
+.video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 영상 비율 유지하며 꽉 채움 */
+  filter: brightness(0.6); /* 영상 자체를 조금 어둡게 하여 글자 가독성 확보 */
+}
+
+/* 영상 위에 씌우는 어두운 필터 (가독성 핵심) */
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* 필요에 따라 농도 조절 */
+  z-index: -1;
+}
+
+/* ---------------- Layout & Style Adjustments ---------------- */
+
+.container {
+  min-height: 100vh; /* 80px 뺀 높이가 아니라 100vh로 꽉 채움 */
+  position: relative;
+  overflow: hidden;
+}
+
+/* OK 누른 후의 화면 레이아웃 최적화 */
+.welcome-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+  z-index: 1;
+}
+
+.neon {
+  font-family: 'DS-DIGIB', monospace;
+  font-size: clamp(80px, 15vw, 200px); /* 화면 크기에 따라 폰트 크기 유동적 조절 */
+  color: #46C6FF;
+  /* 영상 위에서도 잘 보이도록 텍스트 그림자 강화 */
+  text-shadow:
+    0 0 10px #46C6FF,
+    0 0 30px rgba(70,198,255,0.8);
+  margin-bottom: 10px;
+}
+
+.sub {
+  color: #ffffff;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.2); /* 글자 뒤에 아주 살짝 배경을 깔아 가독성 높임 */
+  padding: 5px 15px;
+  border-radius: 4px;
+}
+
+.apply-button {
+  margin-top: 500px; /* 간격 최적화 */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+.apply-button:hover {
+  background: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}

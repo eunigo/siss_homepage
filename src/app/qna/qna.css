@@ -1,0 +1,147 @@
+/* =========================
+   Title
+========================= */
+
+.qnaTitle {
+    text-align: center;
+    font-size : 48px;
+    margin-bottom: 40px;
+    letter-spacing: 0.1em;
+    color: #FAFAF8;
+    
+
+
+}
+
+.qnaWrap {
+    width : 100%;
+    max-width : 1000px;
+    margin : 0 auto;
+    padding: 0 32px;
+    padding-bottom:80px;
+}
+
+/* =========================
+   Stack
+========================= */
+
+.qnaStack {
+    display: flex;
+    flex-direction: column;
+    gap : 20px;
+}
+
+/* =========================
+   QnA Item (details)
+========================= */
+
+.qnaItem {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid #636363;
+  border-radius: 12px;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+    
+}
+
+.qnaItem:hover {
+  transform: translateY(-2px);
+
+ 
+
+  border-color: #46C6FF;
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(255,255,255,0.05) inset,
+    0 0 20px rgba(83,191,255,0.25);
+}
+
+.qnaItem[open] {
+  border-color: rgba(83,191,255,0.7);
+  box-shadow:
+    0 0 0 1px rgba(83,191,255,0.45) inset,
+    0 0 28px rgba(83,191,255,0.45);
+}
+
+/* =========================
+   Question (summary)
+========================= */
+
+.qnaQ {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 24px;
+    display: flex;
+    color: #FAFAF8;
+    min-height: 32px;
+    align-items: center;
+}
+
+
+.qnaQ::-webkit-details-marker {
+  display: none;
+}
+
+
+.qnaQMark {
+    margin-right : 20px;
+    margin-left: 8px;
+}
+
+/* =========================
+   Answer
+========================= */
+
+.qnaA {
+  border-top: 1px solid rgba(250,250,248,0.08);
+   max-height: 0;
+   overflow: hidden;
+   transition: max-height 0.6s ease, opacity 0.35s ease;
+opacity: 0;
+}
+
+.qnaItem.opened .qnaA {
+  max-height: 500px;
+  opacity: 1;
+}
+
+
+.qnaAnswer {
+  display: block;
+  padding: 20px 24px 24px;
+  line-height: 1.8;
+  color: rgba(250,250,248,0.8);
+  margin-left: 8px;
+}
+
+.qnaChevron {
+    margin-left: auto;
+    margin-right: 12px;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease;
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 640px) {
+  .qnaTitle {
+    font-size: 40px;
+  }
+
+  .qnaQ {
+    padding: 18px 16px;
+  }
+
+  .qnaAnswer {
+    padding: 16px;
+  }
+}
