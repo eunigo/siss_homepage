@@ -2,34 +2,39 @@ import './about.css';
 
 export default function AboutPage() {
   return (
-    <section className="about-section">
-      <div className="about-inner">
-        <div className="about-header">
-          <div className="about-title">ABOUT SISS</div>
-        </div>
-
-        <div className="about-content">
-          <div className="content-card">
-            <div className="content-icon">💡</div>
-            <h3># 숙명여대 SISS</h3>
-            <p>
-              SISS는 숙명여자대학교 정보보안 학회로 시스템 해킹, 웹 해킹, 네트워크, <br />
-              리버싱과 암호학 등 다양한 정보보안 분야를 함께 학습합니다.
-            </p>
+    <>
+      {/* ---------------- ABOUT SECTION ---------------- */}
+      <section className="section section-about">
+        <div className="inner">
+          <div className="about-header">
+            <div className="about-title">ABOUT SISS</div>
           </div>
 
-          <div className="content-card">
-            <div className="content-icon">🌱</div>
-            <h3># 함께 성장하는 학회</h3>
-            <p>
-              기초부터 심화까지 단계적인 학습을 통해 보안을 처음 접하는 사람부터
-              실력을 키우고 싶은 사람까지 모두가 함께 성장할 수 있는 학회를 지향합니다.
-            </p>
+          <div className="about-content">
+            <div className="content-card">
+              <div className="content-icon">💡</div>
+              <h3># 숙명여대 SISS</h3>
+              <p>
+                SISS는 숙명여자대학교 정보보안 학회로 시스템 해킹, 웹 해킹, 네트워크,<br />
+                리버싱과 암호학 등 다양한 정보보안 분야를 함께 학습합니다.
+              </p>
+            </div>
+
+            <div className="content-card">
+              <div className="content-icon">🌱</div>
+              <h3># 함께 성장하는 학회</h3>
+              <p>
+                기초부터 심화까지 단계적인 학습을 통해 보안을 처음 접하는 사람부터
+                실력을 키우고 싶은 사람까지 모두가 함께 성장할 수 있는 학회를 지향합니다.
+              </p>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Timeline */}
-        <div className="timeline-section">
+      {/* ---------------- TIMELINE SECTION ---------------- */}
+      <section className="section section-timeline">
+        <div className="inner">
           <div className="timeline-title">연간 활동</div>
 
           <div className="timeline-wrapper">
@@ -48,8 +53,6 @@ export default function AboutPage() {
                 strokeWidth="14"
                 strokeLinecap="round"
               />
-
-              {/* 점을 SVG에 직접 */}
               <circle cx="100" cy="80" r="8" className="svg-dot"/>
               <circle cx="600" cy="240" r="8" className="svg-dot"/>
               <circle cx="200" cy="400" r="8" className="svg-dot"/>
@@ -74,39 +77,25 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
+      </section>
 
-        {/* Gallery */}
-        <div className="about-gallery">
+      {/* ---------------- GALLERY SECTION ---------------- */}
+      <section className="section section-gallery">
+        <div className="inner">
           <div className="gallery-title">활동 사진</div>
+
           <div className="gallery-grid">
-            <div className="gallery-item">
-              <img src="/images/siss1.jpg" alt="SISS 활동 1" />
-              <div className="gallery-overlay">
-                <span>SISS</span>
+            {[1,2,3,4].map((i) => (
+              <div key={i} className="gallery-item">
+                <img src={`/images/siss${i <= 2 ? i : 1}.jpg`} alt="SISS 활동" />
+                <div className="gallery-overlay">
+                  <span>SISS</span>
+                </div>
               </div>
-            </div>
-            <div className="gallery-item">
-              <img src="/images/siss2.jpg" alt="SISS 활동 2" />
-              <div className="gallery-overlay">
-                <span>SISS</span>
-              </div>
-            </div>
-            <div className="gallery-item">
-              <img src="/images/siss1.jpg" alt="SISS 활동 1" />
-              <div className="gallery-overlay">
-                <span>SISS</span>
-              </div>
-            </div>
-            <div className="gallery-item">
-              <img src="/images/siss1.jpg" alt="SISS 활동 1" />
-              <div className="gallery-overlay">
-                <span>SISS</span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
-
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

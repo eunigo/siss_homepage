@@ -1,11 +1,17 @@
+"use client";
+
 import "./globals.css";
-import ScrollHeader from "../components/ScrollHeader";
+import Header from "../components/Header";
+import { usePathname } from "next/navigation";
 
 export default function RootLayout({ children }) {
+  const pathname = usePathname();
+
   return (
     <html lang="ko">
       <body>
-        <ScrollHeader />   {/* ← 여기 */}
+        {pathname !== "/" && <Header />}
+
         {children}
       </body>
     </html>
