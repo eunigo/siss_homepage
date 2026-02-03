@@ -1,18 +1,22 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export default function Header() {
-  const [show, setShow] = useState(false);
+  const pathname = usePathname();
+  const [show, setShow] = useState(pathname !== "/main");
 
   useEffect(() => {
+    if (pathname !== "/main") return;
+
     const handleScroll = () => {
-      setShow(window.scrollY > 50); // 50px 이상 스크롤 시 등장
+      setShow(window.scrollY > 50);
     };
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   return (
     <header className={`header ${show ? "visible" : "hidden"}`}>
@@ -27,4 +31,3 @@ export default function Header() {
     </header>
   );
 }
- 

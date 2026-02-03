@@ -1,6 +1,3 @@
-import Link from "next/link";
-import "./footer.css";
-
 export default function Footer() {
   return (
     <footer className="footer">
@@ -12,14 +9,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="footer-center">
-          <Link href="/">Home</Link>
-          <Link href="/about">About</Link>
-          <Link href="/recruit">Recruit</Link>
-        </div>
-
         <div className="footer-right">
-          © {new Date().getFullYear()} SISS
+          <div>© 2026 SISS. All Rights Reserved.</div>
         </div>
       </div>
     </footer>
