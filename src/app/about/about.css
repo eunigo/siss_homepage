@@ -123,33 +123,77 @@
 .e4 .card { top: 400px; left: 700px; transform: translate(-50%, 60px); }
 .e5 .card { top: 400px; left: 1100px; transform: translate(-50%, -160px); }
 
-/* ---------------- Gallery ---------------- */
+/* ---------------- Gallery (Horizontal Scroll) ---------------- */
+
+.section-gallery {
+  background: #eef2f6;
+  padding: 120px 20px;
+  min-height: auto;
+}
 
 .gallery-title {
   font-size: 42px;
   font-weight: 700;
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 50px;
   color: #1a1a1a;
 }
 
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
+/* 핵심: 가로 스크롤 */
+.gallery-row {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding-bottom: 20px;
+
+  /* 스크롤 부드럽게 */
+  scroll-behavior: smooth;
 }
 
-.gallery-item {
-  border-radius: 24px;
+/* 스크롤바 예쁘게 (선택) */
+.gallery-row::-webkit-scrollbar {
+  height: 6px;
+}
+
+.gallery-row::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 10px;
+}
+
+.gallery-row::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 사진 카드 */
+.gallery-card {
+  flex: 0 0 auto;
+  width: 260px;
+  border-radius: 18px;
   overflow: hidden;
-  aspect-ratio: 16/10;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.gallery-item img {
+.gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0,0,0,0.12);
+}
+
+.gallery-card img {
   width: 100%;
-  height: 100%;
+  height: 160px;
   object-fit: cover;
 }
+
+.gallery-caption {
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+  background: #ffffff;
+}
+
 
 /* ---------------- Responsive ---------------- */
 
@@ -166,3 +210,140 @@
     font-size: 48px;
   }
 }
+
+/* ---------------- What We Do ---------------- */
+
+.section-whatwedo {
+  background: #ffffff;
+  padding: 140px 20px;
+  min-height: auto; /* 이 섹션은 100vh 필요 없어서 auto 권장 */
+}
+
+.whatwedo-header {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.whatwedo-title {
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #1a1a1a;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.whatwedo-sub {
+  margin-top: 28px;
+  font-size: 20px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.whatwedo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.whatwedo-card {
+  background: #ffffff;
+  border: 1px solid #eef0f2;
+  border-radius: 24px;
+  padding: 56px 48px;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  min-height: 240px;
+}
+
+.whatwedo-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(70, 198, 255, 0.7);
+  box-shadow: 0 20px 44px rgba(70, 198, 255, 0.12);
+}
+
+.whatwedo-card-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #111827;
+  margin-bottom: 22px;
+  letter-spacing: -0.5px;
+}
+
+.whatwedo-card-desc {
+  font-size: 18px;
+  line-height: 1.9;
+  color: #6b7280;
+}
+
+/* ---------------- Responsive (What We Do) ---------------- */
+
+@media (max-width: 900px) {
+  .whatwedo-title {
+    font-size: 48px;
+  }
+
+  .whatwedo-sub {
+    font-size: 16px;
+  }
+
+  .whatwedo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .whatwedo-card {
+    padding: 44px 32px;
+  }
+
+  .whatwedo-card-title {
+    font-size: 26px;
+  }
+
+  .whatwedo-card-desc {
+    font-size: 16px;
+  }
+}
+
+/* 섹션은 높이 너무 크지 않게 */
+.section-gallery{
+  background: #eef2f6;
+  padding: 120px 20px;
+  min-height: auto;
+  overflow: hidden;
+}
+
+/* ✅ 바깥은 창(마스크) */
+.gallery-marquee{
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ✅ 안쪽 트랙은 무조건 가로 한 줄로 */
+.gallery-track{
+  display: flex;
+  flex-wrap: nowrap;        /* 줄바꿈 절대 금지 */
+  gap: 18px;
+  align-items: center;
+  width: max-content;       /* 내용만큼 가로로 길어지게 */
+  will-change: transform;
+}
+
+/* ✅ 카드 크기를 작게 고정 (중요) */
+.gallery-card{
+  flex: 0 0 auto;           /* 줄어들거나 늘어나지 않게 */
+  width: 220px;             /* 작게(원하시면 더 줄일게요) */
+  height: 140px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.gallery-card img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+
