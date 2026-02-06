@@ -19,7 +19,7 @@ export default function Footer() {
           {/* SNS Links */}
           <div className="footer-sns">
             <a
-              href="https://instagram.com/여기에계정"
+              href="https://www.instagram.com/siss_sookmyung/"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -27,7 +27,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="https://github.com/여기에계정"
+              href="https://github.com/sissofsookmyung"
               target="_blank"
               rel="noopener noreferrer"
             >

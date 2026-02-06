@@ -19,7 +19,7 @@ export default function Header() {
   }, [pathname]);
 
   return (
-    <header className={`header ${show ? "visible" : "hidden"}`}>
+    <header className={`header ${show ? "visible" : "hidden"} ${pathname !== "/main" ? "always-visible" : ""}`}>
       <div className="header-inner">
         <Link href="/" className="logo">SISS</Link>
         <nav className="nav">

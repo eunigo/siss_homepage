@@ -9,48 +9,32 @@
 }
 
 body {
-  background: #F9FAFB;
+  background: #000000;
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, Roboto, "Noto Sans KR", "Segoe UI", "Malgun Gothic", sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ---------------- Wrapper ---------------- */
+
+.recruit-wrapper {
+  width: 100%;
+  background: #000000;
+}
+
 /* ---------------- Hero Section (D-Day) ---------------- */
 
 .hero-section {
-  min-height: 100vh;
+  height: 100vh;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: linear-gradient(135deg, #F9FAFB 0%, #ffffff 100%);
+  background: #000000;
   overflow: hidden;
-  padding: 80px 20px;
-}
-
-/* 강한 블러 라이트 */
-.hero-section::before {
-  content: '';
-  position: absolute;
-  top: 5%;
-  left: 10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(70,198,255,0.25) 0%, transparent 70%);
-  filter: blur(100px);
-}
-
-.hero-section::after {
-  content: '';
-  position: absolute;
-  bottom: 5%;
-  right: 10%;
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(70,198,255,0.2) 0%, transparent 70%);
-  filter: blur(120px);
+  padding: 40px 20px;
 }
 
 .hero-content {
@@ -59,55 +43,55 @@ body {
 }
 
 .closed-label {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  margin-bottom: 20px;
-  color: #6B7684;
-  letter-spacing: -0.3px;
+  margin-bottom: 24px;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .hero-title {
-  font-size: 96px;
-  font-weight: 800;
-  color: #46C6FF;
-  margin-bottom: 32px;
-  letter-spacing: -2px;
-  line-height: 1.1;
+  font-size: 120px;
+  font-weight: 700;
+  color: #1af40b;
+  margin-bottom: 40px;
+  letter-spacing: -3px;
+  line-height: 1;
 }
 
 .recruitment-period {
   display: inline-flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 40px;
+  gap: 10px;
+  padding: 20px 50px;
+  border-radius: 16px;
 }
 
 .period-label {
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  color: #8B95A1;
-  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #1af40b;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 .period-date {
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
-  color: #191F28;
-  letter-spacing: -0.3px;
-}
-
-/* ---------------- Wrapper ---------------- */
-
-.recruit-wrapper {
-  width: 100%;
-  background: #F9FAFB;
+  color: #ffffff;
+  letter-spacing: -0.5px;
 }
 
 /* ---------------- Timeline Section ---------------- */
 
 .timeline-section {
-  padding: 120px 20px;
-  background: #191F28;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 20px;
+  background: #ffffff;
 }
 
 .section-title {
@@ -117,174 +101,172 @@ body {
 
 .title-number {
   font-size: 64px;
-  font-weight: 800;
-  color: #46C6FF;
-  letter-spacing: -1.5px;
-  margin-bottom: 8px;
+  font-weight: 700;
+  color: #1af40b;
+  letter-spacing: -2px;
+  margin-bottom: 12px;
 }
 
 .title-text {
   font-size: 32px;
   font-weight: 700;
-  color: #FFFFFF;
-  letter-spacing: -0.5px;
+  color: #1a1a1a;
+  letter-spacing: -0.8px;
 }
 
 .timeline {
-  max-width: 1250px;
+  max-width: 1100px;
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   position: relative;
   padding: 40px 0;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  top: 45%;
-  left: 37px;     /* 바깥으로 뻗기 */
-  right: 22px;    /* 바깥으로 뻗기 */
-  height: 2px;
-  background: #46C6FF;
-  transform: translateY(-50%);
+  gap: 30px;
 }
 
 .timeline-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
   z-index: 2;
+  flex: 1;
+  position: relative;
 }
 
 .timeline-date {
-  font-size: 13px;
-  color: #8B95A1;
-  font-weight: 600;
-  letter-spacing: -0.2px;
+  font-size: 16px;
+  color: #1a1a1a;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  margin-bottom: 24px;
+  white-space: nowrap;
+}
+
+.timeline-connector {
+  width: 3px;
+  height: 60px;
+  background: #1af40b;
+  margin-bottom: 0;
 }
 
 .timeline-dot {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  border: 4px solid #46C6FF;
-  background: #191F28;
-  box-shadow: 0 0 0 4px rgba(70, 198, 255, 0.15);
+  background: #1af40b;
+  margin-bottom: 24px;
 }
 
 .timeline-label {
-  font-size: 14px;
+  font-size: 17px;
   font-weight: 700;
-  background: #FFFFFF;
-  color: #191F28;
-  padding: 8px 20px;
-  border-radius: 20px;
-  letter-spacing: -0.2px;
+  background: #2a2a2a;
+  color: #ffffff;
+  padding: 16px 24px;
+  border-radius: 12px;
+  letter-spacing: -0.3px;
   white-space: nowrap;
+  min-width: 180px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-label {
+  transform: translateY(-4px);
 }
 
 /* ---------------- Target Section ---------------- */
 
 .target-section {
-  padding: 120px 20px;
-  background: #FFFFFF;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 60px 20px;
+  background: #000000;
+  position: relative;
+  overflow: hidden;
 }
 
 .target-content {
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
   text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
 .target-title {
-  font-size: 40px;
-  font-weight: 800;
-  color: #191F28;
-  margin-bottom: 16px;
-  letter-spacing: -1px;
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 20px;
+  letter-spacing: -1.5px;
 }
 
 .target-subtitle {
-  font-size: 18px;
-  color: #6B7684;
-  margin-bottom: 60px;
+  font-size: 20px;
+  color: #94a3b8;
+  margin-bottom: 70px;
   letter-spacing: -0.3px;
   line-height: 1.6;
+  font-weight: 400;
 }
 
 .target-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
   margin-top: 40px;
 }
 
 .target-card {
-  background: #F9FAFB;
-  border-radius: 20px;
-  padding: 40px 32px;
+  background: #1a1a1a;
+  border-radius: 24px;
+  padding: 50px 36px;
   text-align: center;
-  transition: all 0.3s ease;
-  border: 1px solid transparent;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
 }
 
 .target-card:hover {
-  transform: translateY(-4px);
-  border-color: #46C6FF;
-  box-shadow: 0 12px 24px rgba(70, 198, 255, 0.15);
+  transform: translateY(-8px);
+  background: #222222;
 }
 
 .target-icon {
   font-size: 48px;
   margin-bottom: 20px;
+  color: #ffffff;
 }
 
 .target-card-title {
   font-size: 20px;
   font-weight: 700;
-  color: #191F28;
-  margin-bottom: 12px;
-  letter-spacing: -0.3px;
+  color: #ffffff;
+  margin-bottom: 16px;
+  letter-spacing: -0.5px;
 }
 
 .target-card-desc {
-  font-size: 15px;
-  color: #6B7684;
-  line-height: 1.6;
+  font-size: 16px;
+  color: #94a3b8;
+  line-height: 1.8;
   letter-spacing: -0.2px;
+  font-weight: 400;
 }
 
 /* ---------------- CTA Section ---------------- */
 
 .bottom-cta-section {
-  padding: 140px 20px;
-  background: linear-gradient(135deg, #ffffff 0%, #F9FAFB 100%);
+  height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
   position: relative;
   overflow: hidden;
-}
-
-.bottom-cta-section::before {
-  content: '';
-  position: absolute;
-  top: 20%;
-  left: 10%;
-  width: 400px;
-  height: 400px;
-  background: radial-gradient(circle, rgba(70,198,255,0.2) 0%, transparent 70%);
-  filter: blur(100px);
-}
-
-.bottom-cta-section::after {
-  content: '';
-  position: absolute;
-  bottom: 15%;
-  right: 10%;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(70,198,255,0.18) 0%, transparent 70%);
-  filter: blur(120px);
 }
 
 .cta-box {
@@ -294,47 +276,47 @@ body {
 }
 
 .cta-title {
-  font-size: 52px;
-  font-weight: 800;
-  margin-bottom: 16px;
-  color: #191F28;
-  letter-spacing: -1.5px;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #1a1a1a;
+  letter-spacing: -2px;
 }
 
 .cta-description {
-  font-size: 18px;
-  color: #6B7684;
-  margin-bottom: 48px;
+  font-size: 20px;
+  color: #64748b;
+  margin-bottom: 60px;
   letter-spacing: -0.3px;
+  font-weight: 400;
 }
 
 .final-cta-button {
   display: inline-block;
-  padding: 20px 60px;
-  background: #46C6FF;
-  color: #FFFFFF;
+  padding: 24px 80px;
+  background: #1af40b;
+  color: #000000;
   font-size: 20px;
   font-weight: 700;
-  border-radius: 40px;
+  border-radius: 50px;
   text-decoration: none;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(70,198,255,0.3);
-  transition: all 0.3s ease;
-  letter-spacing: -0.3px;
+  transition: all 0.4s ease;
+  letter-spacing: -0.5px;
 }
 
 .final-cta-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(70,198,255,0.4);
+  transform: translateY(-4px);
+  background: #1eff0d;
 }
 
 .button-glow {
   position: absolute;
   inset: 0;
   left: -100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  transition: 0.6s;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+  transition: 0.8s;
 }
 
 .final-cta-button:hover .button-glow {
@@ -343,22 +325,46 @@ body {
 
 /* ---------------- Responsive ---------------- */
 
+@media (max-width: 1024px) {
+  .target-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .timeline {
+    gap: 20px;
+  }
+  
+  .timeline-label {
+    min-width: 150px;
+    font-size: 15px;
+    padding: 13px 15px;
+  }
+}
+
 @media (max-width: 768px) {
+  .hero-section,
+  .timeline-section,
+  .target-section,
+  .bottom-cta-section {
+    height: auto;
+    min-height: 100vh;
+  }
+
   .hero-title {
-    font-size: 64px;
+    font-size: 80px;
   }
 
   .title-number {
-    font-size: 48px;
+    font-size: 52px;
   }
 
   .title-text {
-    font-size: 24px;
+    font-size: 28px;
   }
 
   .timeline {
     flex-direction: column;
-    gap: 40px;
+    gap: 50px;
     padding: 20px 0;
   }
 
@@ -367,21 +373,31 @@ body {
     left: 50%;
     right: auto;
     bottom: 0;
-    width: 2px;
+    width: 3px;
     height: 100%;
     transform: translateX(-50%);
+    background: linear-gradient(180deg, 
+      #1af40b 0%, 
+      #1af40b 50%, 
+      #e5e7eb 50%, 
+      #e5e7eb 100%);
+  }
+
+  .target-cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
 
   .target-title {
-    font-size: 32px;
+    font-size: 36px;
   }
 
   .cta-title {
-    font-size: 36px;
+    font-size: 42px;
   }
 
   .final-cta-button {
     font-size: 18px;
-    padding: 18px 48px;
+    padding: 20px 60px;
   }
 }

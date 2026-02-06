@@ -21,7 +21,10 @@ export default function QnAPage() {
   return (
       <main className="qnaPage">
           <section className="qnaWrap">
-            <h1 className="qnaTitle">QnA</h1>
+            <h1 className="qnaTitle">
+              <span className="highlight">QnA</span>
+
+            </h1>
 
             <div className="qnaStack">
               {/* qna 1 */}

@@ -6,7 +6,7 @@ import "./about.css";
 export default function AboutPage() {
   const trackRef = useRef(null);
   const pauseRef = useRef(false);
-  const [activeTab, setActiveTab] = useState("study");
+  const [activeTab, setActiveTab] = useState("hacking");
 
   useEffect(() => {
     const track = trackRef.current;
@@ -39,7 +39,15 @@ export default function AboutPage() {
     };
   }, []);
 
-  const images = [1, 2, 3, 4, 5, 6];
+  const images = [
+    { src: 1, title: "SISS 종강" },
+    { src: 2, title: "교수님 간담회" },
+    { src: 3, title: "SISS인의 밤" },
+    { src: 4, title: "SISS인의 밤" },
+    { src: 5, title: "2025 해킹 캠프" },
+    { src: 6, title: "수료식" },
+  ];
+
   const loopImages = [...images, ...images];
 
   const curriculumData = {
@@ -192,11 +200,15 @@ export default function AboutPage() {
             onMouseLeave={() => (pauseRef.current = false)}
           >
             <div className="gallery-track" ref={trackRef}>
-              {loopImages.map((i, idx) => (
-                <div key={idx} className="gallery-card">
-                  <img src={`/images/siss${(i % 2) + 1}.jpg`} alt="SISS 활동" />
-                </div>
-              ))}
+      {loopImages.map((item, idx) => (
+        <div key={idx} className="gallery-card">
+          <img src={`/images/siss${item.src}.jpg`} alt="SISS 활동" />
+
+          <div className="gallery-overlay">
+            <div className="overlay-text">{item.title}</div>
+          </div>
+        </div>
+      ))}
             </div>
           </div>
         </div>
