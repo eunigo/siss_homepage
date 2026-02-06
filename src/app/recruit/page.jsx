@@ -20,12 +20,12 @@ export default function RecruitPage() {
 
           {!isOpen && (
             <div className="closed-label">
-              아직 모집 기간이 아닙니다
+              지금은 모집 기간이 아닙니다
             </div>
           )}
 
           <div className="hero-title">
-            00 : 00 : 00
+            00 : 00 : 00 : 00
           </div>
 
           <div className="recruitment-period">
@@ -82,7 +82,7 @@ export default function RecruitPage() {
         <div className="target-content">
           <h2 className="target-title">모집 대상</h2>
           <p className="target-subtitle">
-            보안에 관심있는 모든 숙명인을 환영합니다
+            보안에 관심있는 숙명인을 환영합니다
           </p>
 
    <div className="target-cards">

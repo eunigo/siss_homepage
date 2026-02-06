@@ -1,46 +1,33 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./about.css";
 
 export default function AboutPage() {
   const trackRef = useRef(null);
   const pauseRef = useRef(false);
+  const [activeTab, setActiveTab] = useState("study");
 
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
 
-    // ✅ 속도 (작을수록 천천히)
-    const speed = 0.6; // 0.2~0.5 추천
+    const speed = 0.6;
     let rafId = null;
-
-    // ✅ 반복 렌더링(2배) 기준: 절반이 "원본 길이"
     const getLoopWidth = () => track.scrollWidth / 2;
-
-    // ✅ 오른쪽(→)으로 흐르는 효과:
-    // 화면 밖 왼쪽에서 시작해서 오른쪽으로 이동시키기 위해
-    // x를 -loopWidth에서 시작하게 함
     let x = -getLoopWidth();
 
     const animate = () => {
       if (!pauseRef.current) {
         x += speed;
-
-        // 0에 도달하면 다시 왼쪽 밖(-loopWidth)으로 순간 이동 → 무한 루프
-        if (x >= 0) {
-          x = -getLoopWidth();
-        }
-
+        if (x >= 0) x = -getLoopWidth();
         track.style.transform = `translateX(${x}px)`;
       }
-
       rafId = requestAnimationFrame(animate);
     };
 
     rafId = requestAnimationFrame(animate);
 
-    // ✅ 리사이즈 시 loopWidth가 달라질 수 있어서 x 재보정
     const onResize = () => {
       x = -getLoopWidth();
     };
@@ -52,131 +39,139 @@ export default function AboutPage() {
     };
   }, []);
 
-  // ✅ 원본 이미지 목록
   const images = [1, 2, 3, 4, 5, 6];
-
-  // ✅ 무한 루프 위해 2배로 렌더링
   const loopImages = [...images, ...images];
+
+  const curriculumData = {
+    study: [
+      {
+        title: "Linux Study",
+        desc: "시스템 해킹의 기초가 되는 리눅스 스터디 진행"
+      },
+      {
+        title: "Web Study",
+        desc: "웹 해킹의 기초 이론 및 실습 중심 스터디 진행"
+      },
+      {
+        title: "C Study",
+        desc: "C 언어 기초 스터디 후 회의 시간을 활용하여 공유"
+      }
+    ],
+    hacking: [
+      {
+        title: "System Hacking",
+        desc: "어셈블리 기반 디버깅을 통해 프로그램 취약점을 분석하고 exploit 기법 학습"
+      },
+      {
+        title: "Web Hacking",
+        desc: "소스코드, 패킷, 웹 페이지 등을 통해서 웹 취약점을 찾고 해킹 문제 풀이"
+      },
+      {
+        title: "Reversing",
+        desc: "바이너리 분석 및 리버스 엔지니어링 기법을 통한 프로그램 구조 파악"
+      }
+    ],
+    project: [
+
+      {
+        title: "정기회의",
+        desc: "주 1회 진행 (개인 일정 고려하여 분기별 조정)"
+      },
+      {
+        title: "SISS인의 밤 프로젝트",
+        desc: "한 학기 동안 하나의 보안 주제를 선정하여 팀 단위 프로젝트 진행"
+      },
+      {
+        title: "오픈 소스 오답노트",
+        desc: "실제 오픈소스 프로젝트의 보안 취약점(CVE) 분석"
+      }
+     
+    ]
+  };
+
+  const tabs = [
+    { id: "study", label: "기초 스터디" },
+    { id: "hacking", label: "심화 스터디" },
+    { id: "project", label: "그 외 활동" }
+  ];
 
   return (
     <>
-      {/* ---------------- ABOUT SECTION ---------------- */}
-      <section className="section section-about">
-        <div className="inner">
-          <div className="about-header">
-            <div className="about-title">ABOUT SISS</div>
-          </div>
-
-          <div className="about-content">
-            <div className="content-card">
-              <div className="content-icon">💡</div>
-              <h3># 숙명여대 SISS</h3>
-              <p>
-                SISS는 숙명여자대학교 정보보안 학회로 시스템 해킹, 웹 해킹, 네트워크,
-                <br />
-                리버싱과 암호학 등 다양한 정보보안 분야를 함께 학습합니다.
-              </p>
+      {/* ---------------- ABOUT + CURRICULUM COMBINED ---------------- */}
+      <section className="section section-combined">
+        <div className="combined-wrapper">
+          {/* MAIN TITLE - ABOUT SISS */}
+          <div className="main-header">
+            <div className="main-title">
+              ABOUT SISS
             </div>
-
-            <div className="content-card">
-              <div className="content-icon">🌱</div>
-              <h3># 함께 성장하는 학회</h3>
-              <p>
-                기초부터 심화까지 단계적인 학습을 통해 보안을 처음 접하는 사람부터
-                실력을 키우고 싶은 사람까지 모두가 함께 성장할 수 있는 학회를 지향합니다.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- WHAT WE DO SECTION ---------------- */}
-      <section className="section section-whatwedo">
-        <div className="inner">
-          <div className="whatwedo-header">
-            <div className="whatwedo-title">What We Do</div>
-            <p className="whatwedo-sub">
-              SISS는 실전 중심의 보안 학습을 통해 전문가를 양성합니다
+            <p className="main-subtitle">
+              <span className="text-highlight">SISS (Sookmyung Information Security Study)</span>는 2001년에 설립된 숙명여자대학교 정보보안학회입니다.
+            </p>
+            <p className="main-description">
+              웹 해킹, 시스템 해킹, 네트워크 보안, 리버싱, 암호학 등 다양한 보안 분야를 체계적인 커리큘럼으로 학습합니다.
             </p>
           </div>
 
-          <div className="whatwedo-grid">
-            <div className="whatwedo-card">
-              <div className="whatwedo-card-title">시스템 해킹</div>
-              <div className="whatwedo-card-desc">
-                리눅스, 윈도우 시스템의
-                <br />
-                취약점 분석과 익스플로잇
-                <br />
-                기법을 학습합니다
+          {/* CURRICULUM SECTION */}
+          <div className="curriculum-section">
+            <div className="curriculum-header-combined">
+              <div className="curriculum-title">
+                <span className="highlight">CURRICULUM</span>
               </div>
             </div>
 
-            <div className="whatwedo-card">
-              <div className="whatwedo-card-title">웹 해킹</div>
-              <div className="whatwedo-card-desc">
-                SQL Injection, XSS 등
-                <br />
-                웹 애플리케이션 보안
-                <br />
-                취약점을 연구합니다
-              </div>
+            {/* Tabs */}
+            <div className="curriculum-tabs">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  className={`curriculum-tab ${activeTab === tab.id ? "active" : ""}`}
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
 
-            <div className="whatwedo-card">
-              <div className="whatwedo-card-title">CTF</div>
-              <div className="whatwedo-card-desc">
-                국내외 CTF 대회 참가를 통해
-                <br />
-                실전 문제 해결 능력을
-                <br />
-                키워나갑니다
+            {/* Tab Content */}
+            <div className="curriculum-content">
+              <div className="curriculum-grid">
+                {curriculumData[activeTab].map((item, idx) => (
+                  <div key={idx} className="curriculum-card">
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ---------------- TIMELINE SECTION ---------------- */}
+      {/* ---------------- TIMELINE ---------------- */}
       <section className="section section-timeline">
         <div className="inner">
-          <div className="timeline-title">연간 활동</div>
+          <div className="timeline-title">
+            <span className="highlight">ANNUAL ACTIVITIES</span>
+          </div>
 
-          <div className="timeline-wrapper">
-            <svg className="snake-line" viewBox="0 0 1200 420" preserveAspectRatio="none">
-              <path
-                d="
-                  M100,80
-                  H600
-                  C720,80 720,240 600,240
-                  H200
-                  C80,240 80,400 200,400
-                  H1100
-                "
-                fill="none"
-                stroke="#46C6FF"
-                strokeWidth="14"
-                strokeLinecap="round"
-              />
-              <circle cx="100" cy="80" r="8" className="svg-dot" />
-              <circle cx="600" cy="240" r="8" className="svg-dot" />
-              <circle cx="200" cy="400" r="8" className="svg-dot" />
-              <circle cx="700" cy="400" r="8" className="svg-dot" />
-              <circle cx="1100" cy="400" r="8" className="svg-dot" />
-            </svg>
-
+          <div className="timeline-container">
             {[
               { month: "3월", title: "신입 기수 모집", desc: "SISS 신규 기수 리크루팅" },
-              { month: "5월", title: "팀 빌딩", desc: "SISS인의 밤 프로젝트 팀 구성" },
+              { month: "5월", title: "팀 빌딩", desc: "프로젝트 팀 구성" },
               { month: "7월", title: "Incognito", desc: "보안 컨퍼런스 및 교류 행사" },
-              { month: "8-9월", title: "SISS인의 밤 & MT", desc: "프로젝트 발표 및 네트워킹" },
-              { month: "10-12월", title: "SISS CTF & 교수님과의 간담회", desc: "학회 자체 CTF 대회" },
+              { month: "8월~9월", title: "SISS인의 밤 & MT", desc: "프로젝트 발표 및 네트워킹" },
+              { month: "10월~12월", title: "SISS CTF", desc: "학회 자체 CTF 대회" },
             ].map((item, idx) => (
-              <div key={idx} className={`event e${idx + 1}`}>
-                <div className="card">
-                  <div className="month">{item.month}</div>
-                  <div className="title">{item.title}</div>
-                  <div className="desc">{item.desc}</div>
+              <div key={idx} className="timeline-item">
+                <div className="timeline-dot"></div>
+                <div className="timeline-content">
+                  <div className="timeline-month">{item.month}</div>
+                  <div className="timeline-card">
+                    <h3 className="timeline-card-title">{item.title}</h3>
+                    <p className="timeline-card-desc">{item.desc}</p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -184,10 +179,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ---------------- GALLERY SECTION (AUTO → LOOP) ---------------- */}
+      {/* ---------------- GALLERY ---------------- */}
       <section className="section section-gallery">
         <div className="inner">
-          <div className="gallery-title">활동 사진</div>
+          <div className="gallery-title">
+            <span className="highlight">GALLERY</span>
+          </div>
 
           <div
             className="gallery-marquee"
@@ -198,7 +195,6 @@ export default function AboutPage() {
               {loopImages.map((i, idx) => (
                 <div key={idx} className="gallery-card">
                   <img src={`/images/siss${(i % 2) + 1}.jpg`} alt="SISS 활동" />
-                  <div className="gallery-caption">SISS Activity</div>
                 </div>
               ))}
             </div>
@@ -208,7 +204,3 @@ export default function AboutPage() {
     </>
   );
 }
-
-
-
-

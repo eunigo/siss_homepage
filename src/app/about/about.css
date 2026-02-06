@@ -1,7 +1,9 @@
+/* about.css */
+
 /* ---------------- Section Base ---------------- */
 
 .section {
-  min-height: 100vh;
+  min-height: 60vh;
   padding: 140px 20px;
   display: flex;
   justify-content: center;
@@ -15,335 +17,513 @@
 
 /* ---------------- Section Backgrounds ---------------- */
 
-.section-about {
-  background: #ffffff;
+.section-combined {
+  background: #000000;
+  padding: 120px 20px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
 }
 
-.section-timeline {
-  background: #F9FAFB;
+.combined-wrapper {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
 }
 
-.section-gallery {
-  background: #eef2f6;
-}
+/* ---------------- Main Header (Large Title) ---------------- */
 
-/* ---------------- About Header ---------------- */
-
-.about-header {
+.main-header {
   text-align: center;
-  margin-bottom: 100px;
+  margin-bottom: 80px;
 }
 
-.about-title {
-  font-size: 72px;
+.main-title {
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: -2px;
+  margin-bottom: 30px;
+  color: #ffffff;
+}
+
+.main-title .highlight {
+  position: relative;
+  font-weight: 800;
+  color: #ffffff;
+  z-index: 1;
+}
+
+.main-title .highlight::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  bottom: 4px;
+  height: 20px;
+  background: #1af40b;
+  border-radius: 4px;
+  z-index: -1;
+}
+
+.main-subtitle {
+  font-size: 19px;
+  line-height: 1.8;
+  color: #ffffff;
+  font-weight: 600;
+  margin: 0 auto 16px;
+  max-width: 900px;
+}
+
+.main-subtitle .text-highlight {
+  color: #1af40b;
+  font-weight: 700;
+}
+
+.main-description {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #cbd5e1;
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+/* ---------------- Curriculum Section (Centered, No Border) ---------------- */
+
+.curriculum-section {
+  max-width: 1000px;
+  margin: 200 auto;
+  padding: 0;
+}
+
+.curriculum-header-combined {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.curriculum-title {
+  font-size: 32px;
   font-weight: 700;
   letter-spacing: -1px;
-  color: #1a1a1a;
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #ffffff;
 }
 
-/* ---------------- Content Cards ---------------- */
+.curriculum-title .highlight {
+  position: relative;
+  font-weight: 700;
+  color: #ffffff;
+  z-index: 1;
+}
 
-.about-content {
+.curriculum-title .highlight::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 2px;
+  height: 14px;
+  background: #1af40b;
+  border-radius: 3px;
+  z-index: -1;
+}
+
+/* Tab Buttons */
+.curriculum-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.curriculum-tab {
+  padding: 12px 28px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.curriculum-tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-color: rgba(26, 244, 11, 0.3);
+}
+
+.curriculum-tab.active {
+  background: #1af40b;
+  color: #000000;
+  border-color: #1af40b;
+}
+
+/* Tab Content */
+.curriculum-content {
+  max-width: 100%;
+}
+
+.curriculum-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  animation: fadeIn 0.4s ease;
 }
 
-.content-card {
-  background: #f8f9fa;
-  border: 1px solid #e9ecef;
-  border-radius: 24px;
-  padding: 60px 50px;
-  transition: all 0.35s ease;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.content-card:hover {
-  transform: translateY(-8px);
-  border-color: #46C6FF;
-  background: #ffffff;
-  box-shadow: 0 20px 40px rgba(70,198,255,0.15);
+.curriculum-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(26, 244, 11, 0.25);
+  border-radius: 20px;
+  padding: 32px 28px;
+  transition: all 0.3s ease;
 }
 
-.content-card h3 {
-  font-size: 22px;
-  margin-bottom: 20px;
-  color: #1a1a1a;
+.curriculum-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #1af40b;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(26, 244, 11, 0.2);
 }
 
-.content-card p {
-  font-size: 16px;
+.curriculum-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.curriculum-card p {
+  font-size: 15px;
   line-height: 1.8;
-  color: #495057;
+  color: #cbd5e1;
 }
 
 /* ---------------- Timeline ---------------- */
 
+.section-timeline {
+  background: #0a0a0a;
+}
+
 .timeline-title {
-  font-size: 42px;
+  font-size: 32px;
   font-weight: 700;
   text-align: center;
-  margin-bottom: 80px;
-  color: #1a1a1a;
+  margin-bottom: 60px;
+  color: #ffffff;
+  letter-spacing: -1px;
 }
 
-.timeline-wrapper {
+.timeline-title .highlight {
   position: relative;
-  width: 100%;
-  height: 480px;
-}
-
-.snake-line {
-  position: absolute;
-  width: 100%;
-  height: 100%;
+  font-weight: 600;
+  color: #ffffff;
   z-index: 1;
 }
 
-.svg-dot {
-  fill: #ffffff;
-  stroke: #46C6FF;
-  stroke-width: 4;
-}
-
-.event .card {
+.timeline-title .highlight::after {
+  content: '';
   position: absolute;
-  width: 220px;
-  padding: 20px 24px;
-  background: #ffffff;
-  border: 2px solid #46C6FF;
-  border-radius: 16px;
-  transform: translate(-50%, -50%);
+  left: -4px;
+  right: -4px;
+  bottom: 2px;
+  height: 14px;
+  background: #1af40b;
+  border-radius: 3px;
+  z-index: -1;
 }
 
-/* 기존 위치 유지 */
-.e1 .card { top: 80px; left: 100px; transform: translate(-50%, -160px); }
-.e2 .card { top: 240px; left: 600px; transform: translate(-50%, 60px); }
-.e3 .card { top: 400px; left: 200px; transform: translate(-50%, -160px); }
-.e4 .card { top: 400px; left: 700px; transform: translate(-50%, 60px); }
-.e5 .card { top: 400px; left: 1100px; transform: translate(-50%, -160px); }
+.timeline-container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  padding: 40px 0;
+}
+
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, #1af40b 10%, #1af40b 90%, transparent);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border: 4px solid #0a0a0a;
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 0 0 0 4px rgba(26, 244, 11, 0.3);
+  
+}
+
+.timeline-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+  flex-direction: row;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+  flex-direction: row-reverse;
+}
+
+.timeline-month {
+  flex: 0 0 140px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.timeline-item:nth-child(odd) .timeline-month {
+  text-align: right;
+  padding-right: 60px;
+}
+
+.timeline-item:nth-child(even) .timeline-month {
+  text-align: left;
+  padding-left: 60px;
+}
+
+.timeline-card {
+  flex: 1;
+  max-width: 340px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(26, 244, 11, 0.3);
+  border-radius: 16px;
+  padding: 28px 32px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.timeline-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #1af40b;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(26, 244, 11, 0.2);
+}
+
+.timeline-card-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.timeline-card-desc {
+  font-size: 14px;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
 
 /* ---------------- Gallery (Horizontal Scroll) ---------------- */
 
 .section-gallery {
-  background: #eef2f6;
+  background: #000000;
   padding: 120px 20px;
   min-height: auto;
+  overflow: hidden;
 }
 
 .gallery-title {
-  font-size: 42px;
+  font-size: 32px;
   font-weight: 700;
   text-align: center;
-  margin-bottom: 50px;
-  color: #1a1a1a;
-}
-
-/* 핵심: 가로 스크롤 */
-.gallery-row {
-  display: flex;
-  gap: 24px;
-  overflow-x: auto;
-  padding-bottom: 20px;
-
-  /* 스크롤 부드럽게 */
-  scroll-behavior: smooth;
-}
-
-/* 스크롤바 예쁘게 (선택) */
-.gallery-row::-webkit-scrollbar {
-  height: 6px;
-}
-
-.gallery-row::-webkit-scrollbar-thumb {
-  background: rgba(0,0,0,0.15);
-  border-radius: 10px;
-}
-
-.gallery-row::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-/* 사진 카드 */
-.gallery-card {
-  flex: 0 0 auto;
-  width: 260px;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #ffffff;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.gallery-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 36px rgba(0,0,0,0.12);
-}
-
-.gallery-card img {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-}
-
-.gallery-caption {
-  padding: 12px 14px;
-  font-size: 14px;
-  color: #6b7280;
-  text-align: center;
-  background: #ffffff;
-}
-
-
-/* ---------------- Responsive ---------------- */
-
-@media (max-width: 900px) {
-  .about-content {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-title {
-    font-size: 48px;
-  }
-}
-
-/* ---------------- What We Do ---------------- */
-
-.section-whatwedo {
-  background: #ffffff;
-  padding: 140px 20px;
-  min-height: auto; /* 이 섹션은 100vh 필요 없어서 auto 권장 */
-}
-
-.whatwedo-header {
-  text-align: center;
-  margin-bottom: 80px;
-}
-
-.whatwedo-title {
-  font-size: 50px;
-  font-weight: 800;
+  margin-bottom: 60px;
+  color: #ffffff;
   letter-spacing: -1px;
-  color: #1a1a1a;
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-.whatwedo-sub {
-  margin-top: 28px;
-  font-size: 20px;
-  color: #6b7280;
-  line-height: 1.6;
+.gallery-title .highlight {
+  position: relative;
+  font-weight: 600;
+  color: #ffffff;
+  z-index: 1;
 }
 
-.whatwedo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+.gallery-title .highlight::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 2px;
+  height: 14px;
+  background: #1af40b;
+  border-radius: 3px;
+  z-index: -1;
 }
 
-.whatwedo-card {
-  background: #ffffff;
-  border: 1px solid #eef0f2;
-  border-radius: 24px;
-  padding: 56px 48px;
-  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-  min-height: 240px;
-}
-
-.whatwedo-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(70, 198, 255, 0.7);
-  box-shadow: 0 20px 44px rgba(70, 198, 255, 0.12);
-}
-
-.whatwedo-card-title {
-  font-size: 32px;
-  font-weight: 800;
-  color: #111827;
-  margin-bottom: 22px;
-  letter-spacing: -0.5px;
-}
-
-.whatwedo-card-desc {
-  font-size: 18px;
-  line-height: 1.9;
-  color: #6b7280;
-}
-
-/* ---------------- Responsive (What We Do) ---------------- */
-
-@media (max-width: 900px) {
-  .whatwedo-title {
-    font-size: 48px;
-  }
-
-  .whatwedo-sub {
-    font-size: 16px;
-  }
-
-  .whatwedo-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .whatwedo-card {
-    padding: 44px 32px;
-  }
-
-  .whatwedo-card-title {
-    font-size: 26px;
-  }
-
-  .whatwedo-card-desc {
-    font-size: 16px;
-  }
-}
-
-/* 섹션은 높이 너무 크지 않게 */
-.section-gallery{
-  background: #eef2f6;
-  padding: 120px 20px;
-  min-height: auto;
-  overflow: hidden;
-}
-
-/* ✅ 바깥은 창(마스크) */
-.gallery-marquee{
+.gallery-marquee {
   width: 100%;
   overflow: hidden;
 }
 
-/* ✅ 안쪽 트랙은 무조건 가로 한 줄로 */
-.gallery-track{
+.gallery-track {
   display: flex;
-  flex-wrap: nowrap;        /* 줄바꿈 절대 금지 */
+  flex-wrap: nowrap;
   gap: 18px;
   align-items: center;
-  width: max-content;       /* 내용만큼 가로로 길어지게 */
+  width: max-content;
   will-change: transform;
 }
 
-/* ✅ 카드 크기를 작게 고정 (중요) */
-.gallery-card{
-  flex: 0 0 auto;           /* 줄어들거나 늘어나지 않게 */
-  width: 220px;             /* 작게(원하시면 더 줄일게요) */
+.gallery-card {
+  flex: 0 0 auto;
+  width: 220px;
   height: 140px;
   border-radius: 18px;
   overflow: hidden;
-  background: #fff;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(26, 244, 11, 0.3);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
 }
 
-.gallery-card img{
+.gallery-card:hover {
+  border-color: #1af40b;
+  box-shadow: 0 8px 24px rgba(26, 244, 11, 0.2);
+  transform: translateY(-4px);
+}
+
+.gallery-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
+/* ---------------- Responsive ---------------- */
 
+@media (max-width: 1024px) {
+  .main-title {
+    font-size: 48px;
+  }
 
+  .main-subtitle {
+    font-size: 17px;
+  }
+
+  .main-description {
+    font-size: 16px;
+  }
+
+  .curriculum-title {
+    font-size: 30px;
+  }
+
+  .curriculum-section {
+    max-width: 800px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-header {
+    margin-bottom: 60px;
+  }
+
+  .main-title {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .main-title .highlight::after {
+    height: 14px;
+    bottom: 2px;
+  }
+
+  .main-subtitle {
+    font-size: 16px;
+  }
+
+  .main-description {
+    font-size: 15px;
+  }
+
+  .curriculum-title {
+    font-size: 28px;
+  }
+
+  .curriculum-tabs {
+    flex-wrap: wrap;
+  }
+
+  .curriculum-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-title {
+    font-size: 28px;
+    margin-bottom: 40px;
+  }
+
+  .gallery-title {
+    font-size: 28px;
+    margin-bottom: 40px;
+  }
+
+  .timeline-content {
+    flex-direction: column !important;
+    gap: 20px;
+  }
+
+  .timeline-item:nth-child(odd) .timeline-month,
+  .timeline-item:nth-child(even) .timeline-month {
+    text-align: center;
+    padding: 0;
+    font-size: 22px;
+  }
+
+  .timeline-card {
+    max-width: 100%;
+  }
+
+  .timeline-container::before {
+    left: 20px;
+  }
+
+  .timeline-dot {
+    left: 20px;
+  }
+}
