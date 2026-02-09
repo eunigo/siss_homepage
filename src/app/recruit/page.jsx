@@ -5,7 +5,7 @@ import "./recruit.css";
 
 export default function RecruitPage() {
   // 모집 시작일 (2026년 2월 20일로 수정)
-  const startDate = new Date("2026-02-20");
+  const startDate = new Date("2026-02-23");
   const today = new Date();
 
   const diff = Math.ceil((startDate - today) / (1000 * 60 * 60 * 24));
@@ -31,7 +31,7 @@ export default function RecruitPage() {
           <div className="recruitment-period">
             <span className="period-label">모집 기간</span>
             <span className="period-date">
-              2026.02.20 - 2026.02.22
+              2026.02.23 - 2026.03.07
             </span>
           </div>
         </div>
@@ -46,21 +46,21 @@ export default function RecruitPage() {
 
         <div className="timeline">
           <div className="timeline-item">
-            <div className="timeline-date">2/20(목)~2/22(토)</div>
+            <div className="timeline-date">2/23(월)~3/3(토)</div>
             <div className="timeline-connector"></div>
             <div className="timeline-dot"></div>
             <div className="timeline-label">서류 모집</div>
           </div>
 
           <div className="timeline-item">
-            <div className="timeline-date">3/7(금)</div>
+            <div className="timeline-date">3/4(수)</div>
             <div className="timeline-connector"></div>
             <div className="timeline-dot"></div>
             <div className="timeline-label">서류 합격자 발표</div>
           </div>
 
           <div className="timeline-item">
-            <div className="timeline-date">3/4(화)~3/8(토)</div>
+            <div className="timeline-date">3/5(목)~3/7(토)</div>
             <div className="timeline-connector"></div>
             <div className="timeline-dot"></div>
             <div className="timeline-label">면접</div>
