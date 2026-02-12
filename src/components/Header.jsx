@@ -23,7 +23,6 @@ export default function Header() {
       <div className="header-inner">
         <Link href="/" className="logo">SISS</Link>
         <nav className="nav">
-          <Link href="/about">ABOUT</Link>
           <Link href="/qna">QNA</Link>
           <Link href="/recruit">RECRUIT</Link>
         </nav>

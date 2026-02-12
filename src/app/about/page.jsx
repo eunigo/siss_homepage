@@ -167,8 +167,8 @@ export default function AboutPage() {
           <div className="timeline-container">
             {[
               { month: "3월", title: "신입 기수 모집", desc: "SISS 신규 기수 리크루팅" },
-              { month: "5월", title: "팀 빌딩", desc: "프로젝트 팀 구성" },
-              { month: "7월", title: "Incognito", desc: "보안 컨퍼런스 및 교류 행사" },
+              { month: "5월", title: "SISS인의 밤 빌딩", desc: "프로젝트 팀 구성" },
+              { month: "7월", title: "Incognito & 외부세미나", desc: "보안 컨퍼런스 및 교류 행사" },
               { month: "8월~9월", title: "SISS인의 밤 & MT", desc: "프로젝트 발표 및 네트워킹" },
               { month: "10월~12월", title: "SISS CTF", desc: "학회 자체 CTF 대회" },
             ].map((item, idx) => (

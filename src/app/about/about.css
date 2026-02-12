@@ -267,11 +267,10 @@
 
 .timeline-item {
   position: relative;
-  margin-bottom: 80px;
+  margin-bottom: 60px;
   display: flex;
   justify-content: center;
   align-items: center;
-  
 }
 
 .timeline-item:last-child {
@@ -290,7 +289,6 @@
   border-radius: 50%;
   z-index: 2;
   box-shadow: 0 0 0 4px rgba(26, 244, 11, 0.3);
-  
 }
 
 .timeline-content {
@@ -299,7 +297,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 40px;
-  
 }
 
 .timeline-item:nth-child(odd) .timeline-content {
@@ -485,6 +482,22 @@
 }
 
 @media (max-width: 768px) {
+  .section {
+    padding: 80px 20px;
+  }
+
+  .section-combined {
+    padding: 80px 20px;
+  }
+
+  .section-timeline {
+    padding: 80px 20px;
+  }
+
+  .section-gallery {
+    padding: 80px 20px;
+  }
+
   .main-header {
     margin-bottom: 60px;
   }
@@ -529,27 +542,54 @@
     margin-bottom: 40px;
   }
 
-  .timeline-content {
-    flex-direction: column !important;
-    gap: 20px;
-  }
-
-  .timeline-item:nth-child(odd) .timeline-month,
-  .timeline-item:nth-child(even) .timeline-month {
-    text-align: center;
-    padding: 0;
-    font-size: 20px;
-  }
-
-  .timeline-card {
-    max-width: 100%;
+  /* 모바일 타임라인 개선 */
+  .timeline-container {
+    padding: 20px 0;
   }
 
   .timeline-container::before {
     left: 20px;
   }
 
+  .timeline-item {
+    margin-bottom: 40px;
+    padding-left: 50px;
+  }
+
   .timeline-dot {
     left: 20px;
+    top: 12px;
+    transform: translate(-50%, 0);
+    width: 12px;
+    height: 12px;
+    border-width: 3px;
+  }
+
+  .timeline-content {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px;
+  }
+
+  .timeline-month {
+    flex: none;
+    text-align: left !important;
+    padding: 0 !important;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1af40b;
+  }
+
+  .timeline-card {
+    max-width: 100%;
+    padding: 20px 24px;
+  }
+
+  .timeline-card-title {
+    font-size: 17px;
+  }
+
+  .timeline-card-desc {
+    font-size: 14px;
   }
 }
