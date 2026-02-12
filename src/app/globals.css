@@ -361,14 +361,16 @@ body {
   50% { transform: translateY(-10px); }
 }
 
+
+/* ---------------- Footer ---------------- */
 /* ---------------- Footer ---------------- */
 
 .footer {
   width: 100%;
-  background: #191F28;
-  color: #F9FAFB;
+  background: #000000;                 /* 완전 블랙 */
+  color: #E5E7EB;                      /* 부드러운 화이트 */
   padding: 60px 20px;
-  border-top: 1px solid #333;
+  border-top: 1px solid #1a1a1a;       /* 은은한 구분선 */
 }
 
 .footer-inner {
@@ -385,14 +387,24 @@ body {
   gap: 12px;
 }
 
-.footer-desc {
-  font-size: 14px;
-  color: #8B95A1;
+/* 로고 */
+.footer-logo {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #FFFFFF;
 }
 
+/* 설명 */
+.footer-desc {
+  font-size: 14px;
+  color: #9CA3AF;                     /* 보조 텍스트 */
+}
+
+/* 연락처 */
 .footer-contact {
   font-size: 13px;
-  color: #B9F2FF;
+  color: #C4C9CF;                     /* 살짝 밝은 회색 */
   font-weight: 500;
   letter-spacing: 0.3px;
 }
@@ -402,6 +414,8 @@ body {
   font-weight: 600;
 }
 
+/* SNS */
+
 .footer-sns {
   display: flex;
   gap: 16px;
@@ -409,16 +423,16 @@ body {
 }
 
 .footer-sns a {
-  color: #8B95A1;
+  color: #9CA3AF;
   font-size: 22px;
-  transition: 0.3s;
+  transition: color 0.25s ease;
   text-decoration: none;
 }
 
 .footer-sns a:hover {
-  color: #46C6FF;
-  transform: translateY(-3px);
+  color: #FFFFFF;                  
 }
+
 
 .footer-right {
   font-size: 13px;

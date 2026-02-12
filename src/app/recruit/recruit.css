@@ -57,7 +57,7 @@ body {
 }
 
 .recruit-closed-label{
-  margin-bottom: 15px;
+  margin-bottom: 20px;
   font-size: clamp(18px, 2.5vw, 20px);
   color:#7d7d7d
 }
